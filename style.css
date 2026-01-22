@@ -1,0 +1,1086 @@
+/* ===== СБРОС И БАЗОВЫЕ СТИЛИ ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #FFB6C1; /* Нежно-розовый */
+    --secondary: #87CEEB; /* Голубой */
+    --accent: #98FB98; /* Бледно-зеленый */
+    --light-pink: #FFF0F5;
+    --light-blue: #F0F8FF;
+    --light-green: #F0FFF0;
+    --dark: #333333;
+    --text: #555555;
+    --light-text: #777777;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --border-radius: 15px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: linear-gradient(180deg, #FFF9FB 0%, #FFFFFF 100%);
+    scroll-behavior: smooth;
+}
+
+/* ===== ШАПКА ===== */
+.main-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.1);
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.2) 0%, transparent 50%);
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.logo i {
+    font-size: 3.5rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.logo h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3rem;
+    font-weight: normal;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header-subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-top: 1rem;
+}
+
+/* ===== КОНТЕЙНЕР ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ===== ВВЕДЕНИЕ ===== */
+.intro-section {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: var(--light-pink);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    margin-top: -2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.intro-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.intro-section h2 {
+    font-size: 2.5rem;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+}
+
+.intro-section p {
+    font-size: 1.2rem;
+    color: var(--text);
+    margin-bottom: 3rem;
+    line-height: 1.8;
+}
+
+.scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: pulse 2s infinite;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.scroll-indicator i {
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+.scroll-indicator p {
+    font-size: 1rem;
+    margin: 0;
+    color: var(--light-text);
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ===== ОГЛАВЛЕНИЕ ===== */
+.toc-section {
+    padding: 4rem 0;
+    background: white;
+}
+
+.toc-section .section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--dark);
+    margin-bottom: 3rem;
+}
+
+.toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.toc-item {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.toc-item:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.toc-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: white;
+}
+
+.toc-item h3 {
+    font-size: 1.5rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+.toc-item p {
+    color: var(--light-text);
+    font-size: 0.95rem;
+}
+
+/* ===== СТАТЬИ ===== */
+.article-section {
+    padding: 5rem 0;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.article-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Чередование фонов */
+.article-section:nth-child(odd) {
+    background: var(--light-pink);
+}
+
+.article-section:nth-child(even) {
+    background: var(--light-blue);
+}
+
+/* Заголовки статей */
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-number {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--dark);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.section-title i {
+    color: var(--primary);
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: var(--light-text);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== ВИЗУАЛЬНЫЕ ЭЛЕМЕНТЫ ===== */
+/* Эти стили уже есть в HTML, но дублирую для надежности */
+.visual-aid {
+    width: 100%;
+    height: 300px;
+    border-radius: 15px;
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.visual-aid:hover {
+    transform: translateY(-5px);
+}
+
+.visual-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+.feeding-visual {
+    background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+}
+
+.bathing-visual {
+    background: linear-gradient(135deg, #87CEEB 0%, #1E90FF 100%);
+}
+
+.sleep-visual {
+    background: linear-gradient(135deg, #98FB98 0%, #32CD32 100%);
+}
+
+.health-visual {
+    background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+}
+
+/* ===== ТЕКСТ СТАТЬИ ===== */
+.article-text {
+    max-width: 100%;
+    margin-top: 2rem;
+}
+
+.article-text h3 {
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--primary);
+}
+
+.article-text h4 {
+    font-size: 1.4rem;
+    color: var(--dark);
+    margin: 1.5rem 0 1rem;
+}
+
+.article-text p {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+
+/* Информационные блоки */
+.info-box {
+    background: rgba(255, 182, 193, 0.1);
+    border-left: 4px solid var(--primary);
+    padding: 1.5rem;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    margin: 2rem 0;
+}
+
+.info-box h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0;
+    color: var(--dark);
+}
+
+.info-box.important {
+    background: rgba(255, 215, 0, 0.1);
+    border-left-color: #FFD700;
+}
+
+/* Чеклисты */
+.checklist {
+    list-style: none;
+    margin: 1.5rem 0;
+}
+
+.checklist li {
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.5rem;
+    background: rgba(152, 251, 152, 0.1);
+    border-radius: 8px;
+}
+
+.checklist i {
+    color: var(--accent);
+    font-size: 1.2rem;
+    margin-top: 0.2rem;
+}
+
+/* Предупреждения */
+.warning-box {
+    background: rgba(255, 107, 107, 0.1);
+    border-left: 4px solid #FF6B6B;
+    padding: 1.5rem;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    margin: 2rem 0;
+}
+
+.warning-box h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #FF6B6B;
+    margin-top: 0;
+}
+
+.warning-box ul {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.warning-box li {
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.warning-box li:before {
+    content: "⚠";
+    position: absolute;
+    left: 0;
+    color: #FF6B6B;
+}
+
+.warning-box.emergency {
+    background: rgba(255, 0, 0, 0.1);
+    border-left-color: #FF0000;
+}
+
+/* ===== КОМПОНЕНТЫ СТАТЕЙ ===== */
+
+/* Позиции для кормления */
+.positions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.position-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.position-item:hover {
+    transform: translateY(-5px);
+}
+
+.position-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.position-item h5 {
+    font-size: 1.2rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+/* Шаги */
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    background: rgba(135, 206, 235, 0.1);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--secondary);
+}
+
+.step-num {
+    background: var(--secondary);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* Подготовка к купанию */
+.preparation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.prep-item {
+    background: white;
+    padding: 1.5rem 1rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.prep-item:hover {
+    transform: translateY(-5px);
+    background: var(--light-blue);
+}
+
+.prep-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+}
+
+/* Температура */
+.temperature-info {
+    display: flex;
+    gap: 1.5rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.temp-card {
+    flex: 1;
+    min-width: 150px;
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.temp-card:hover {
+    transform: translateY(-5px);
+}
+
+.temp-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.temp-label {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+/* Гигиена */
+.hygiene-routine {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.routine-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.routine-item h5 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    color: var(--dark);
+    margin-bottom: 0.8rem;
+}
+
+/* Правила безопасности */
+.safety-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.rule-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.rule-card.safe {
+    background: rgba(152, 251, 152, 0.2);
+    border-left: 4px solid var(--accent);
+}
+
+.rule-card.danger {
+    background: rgba(255, 107, 107, 0.1);
+    border-left: 4px solid #FF6B6B;
+}
+
+.rule-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.rule-card.safe .rule-icon {
+    color: var(--accent);
+}
+
+.rule-card.danger .rule-icon {
+    color: #FF6B6B;
+}
+
+/* График сна */
+.sleep-schedule {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.age-sleep {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.age-sleep:hover {
+    transform: translateY(-5px);
+}
+
+.age {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.sleep-hours {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+.sleep-details {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+/* Ритуалы */
+.rituals {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.ritual-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.ritual-item:hover {
+    transform: translateX(5px);
+}
+
+.ritual-time {
+    background: var(--primary);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.ritual-content h5 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+/* Показатели здоровья */
+.indicators {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.indicator {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.indicator:hover {
+    transform: translateY(-5px);
+}
+
+.indicator-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.indicator-label {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+/* Аптечка */
+.first-aid-kit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.aid-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.aid-item:hover {
+    transform: translateX(5px);
+}
+
+.aid-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.aid-content h5 {
+    font-size: 1.2rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+/* Контакты экстренных служб */
+.emergency-contacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.contact-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    background: #FFF0F5;
+}
+
+.contact-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #FF0000;
+    margin-bottom: 0.5rem;
+}
+
+.contact-label {
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+/* ===== СОВЕТЫ ===== */
+.tips-section {
+    padding: 5rem 0;
+    background: var(--light-green);
+}
+
+.tips-section .section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--dark);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.tip-card {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.tip-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.tip-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+.tip-card h3 {
+    font-size: 1.4rem;
+    color: var(--dark);
+    margin-bottom: 1rem;
+}
+
+.tip-card p {
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ===== ЗАКЛЮЧЕНИЕ ===== */
+.conclusion {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    text-align: center;
+}
+
+.conclusion-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.conclusion h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.conclusion p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    line-height: 1.8;
+}
+
+.final-note {
+    font-style: italic;
+    font-size: 1rem;
+    opacity: 0.7;
+    margin-top: 2rem;
+}
+
+.back-to-top {
+    margin-top: 3rem;
+}
+
+.top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.top-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+/* ===== ФУТЕР ===== */
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 3rem 0 1.5rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-section p {
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.8;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #aaa;
+}
+
+.disclaimer {
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 992px) {
+    .article-content,
+    .article-content.reverse {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .article-content.reverse {
+        direction: ltr;
+    }
+    
+    .logo h1 {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .visual-aid {
+        height: 250px;
+    }
+    
+    .visual-icon {
+        font-size: 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        padding: 3rem 1rem;
+    }
+    
+    .logo {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .logo h1 {
+        font-size: 2rem;
+    }
+    
+    .header-subtitle {
+        font-size: 1rem;
+    }
+    
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .intro-section,
+    .toc-section,
+    .article-section,
+    .tips-section,
+    .conclusion {
+        padding: 3rem 0;
+    }
+    
+    .toc-grid,
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .positions-grid,
+    .preparation-grid,
+    .conditions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .temperature-info {
+        flex-direction: column;
+    }
+    
+    .temp-card {
+        min-width: 100%;
+    }
+    
+    .visual-aid {
+        height: 200px;
+        padding: 15px;
+    }
+    
+    .visual-icon {
+        font-size: 50px;
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .positions-grid,
+    .preparation-grid,
+    .conditions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-number {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .visual-aid {
+        height: 180px;
+    }
+    
+    .visual-icon {
+        font-size: 40px;
+    }
+}
